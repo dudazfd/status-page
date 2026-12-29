@@ -1,0 +1,68 @@
+[
+  {
+    "id": "api-principal",
+    "nome": "API Principal",
+    "descricao": "Endpoints REST usados pelo app e por integrações",
+    "grupo": "Núcleo",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 118,
+    "historico": [
+      { "diasAtras": 3, "minutosFora": 0, "minutosDegradado": 42 },
+      { "diasAtras": 16, "minutosFora": 25, "minutosDegradado": 10 }
+    ]
+  },
+  {
+    "id": "banco-de-dados",
+    "nome": "Banco de Dados",
+    "descricao": "Cluster PostgreSQL primário com réplica de leitura",
+    "grupo": "Núcleo",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 9,
+    "historico": [
+      { "diasAtras": 16, "minutosFora": 25, "minutosDegradado": 0 }
+    ]
+  },
+  {
+    "id": "autenticacao",
+    "nome": "Autenticação",
+    "descricao": "Login, MFA e emissão de tokens",
+    "grupo": "Núcleo",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 94,
+    "historico": [
+      { "diasAtras": 9, "minutosFora": 18, "minutosDegradado": 12 }
+    ]
+  },
+  {
+    "id": "cdn",
+    "nome": "CDN",
+    "descricao": "Entrega de arquivos estáticos e imagens",
+    "grupo": "Borda",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 32,
+    "historico": [
+      { "diasAtras": 27, "minutosFora": 0, "minutosDegradado": 15 }
+    ]
+  },
+  {
+    "id": "painel-web",
+    "nome": "Painel Web",
+    "descricao": "Esta própria página, checada de verdade a cada 30 segundos",
+    "grupo": "Borda",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 60,
+    "healthCheck": { "url": "./", "timeoutMs": 5000, "limiarLentoMs": 1500, "modo": "cors" },
+    "historico": []
+  },
+  {
+    "id": "backup",
+    "nome": "Backup e Recuperação",
+    "descricao": "Jobs de backup noturnos com cópia imutável fora do site",
+    "grupo": "Proteção de dados",
+    "statusAtual": "operacional",
+    "latenciaBaseMs": 210,
+    "historico": [
+      { "diasAtras": 23, "minutosFora": 0, "minutosDegradado": 95 }
+    ]
+  }
+]

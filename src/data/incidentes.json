@@ -1,0 +1,54 @@
+[
+  {
+    "id": "inc-api-lentidao",
+    "titulo": "Lentidão na API Principal",
+    "impacto": "menor",
+    "servicos": ["api-principal"],
+    "inicioDiasAtras": 3,
+    "inicioHora": "14:12",
+    "atualizacoes": [
+      { "etapa": "investigando", "minutosAposInicio": 0, "mensagem": "Recebemos alertas de aumento no tempo de resposta da API (p95 acima de 2 s). A equipe está investigando." },
+      { "etapa": "identificado", "minutosAposInicio": 17, "mensagem": "A causa foi identificada: o pool de conexões com o banco de dados ficou saturado após um deploy. Aumentamos o limite e estamos reiniciando os pods." },
+      { "etapa": "resolvido", "minutosAposInicio": 42, "mensagem": "Os tempos de resposta voltaram ao normal. Vamos adicionar um alerta preventivo para o uso do pool de conexões." }
+    ]
+  },
+  {
+    "id": "inc-auth-falha",
+    "titulo": "Falha no login para parte dos usuários",
+    "impacto": "maior",
+    "servicos": ["autenticacao"],
+    "inicioDiasAtras": 9,
+    "inicioHora": "09:41",
+    "atualizacoes": [
+      { "etapa": "investigando", "minutosAposInicio": 0, "mensagem": "Alguns usuários estão recebendo erro 503 ao fazer login. Estamos investigando." },
+      { "etapa": "identificado", "minutosAposInicio": 11, "mensagem": "O certificado TLS de um dos nós do balanceador expirou. Removemos o nó do pool e estamos renovando o certificado." },
+      { "etapa": "resolvido", "minutosAposInicio": 30, "mensagem": "Certificado renovado e nó de volta ao pool. A renovação passou a ser automática e monitorada." }
+    ]
+  },
+  {
+    "id": "inc-db-manutencao",
+    "titulo": "Indisponibilidade do banco de dados durante failover",
+    "impacto": "critico",
+    "servicos": ["banco-de-dados", "api-principal"],
+    "inicioDiasAtras": 16,
+    "inicioHora": "02:05",
+    "atualizacoes": [
+      { "etapa": "investigando", "minutosAposInicio": 0, "mensagem": "O banco de dados primário parou de responder. A API está indisponível. Equipe acionada." },
+      { "etapa": "identificado", "minutosAposInicio": 9, "mensagem": "Falha de disco no servidor primário. Iniciamos o failover para a réplica." },
+      { "etapa": "resolvido", "minutosAposInicio": 35, "mensagem": "Failover concluído e serviços restabelecidos sem perda de dados. O disco com defeito será substituído." }
+    ]
+  },
+  {
+    "id": "inc-backup-janela",
+    "titulo": "Job de backup noturno excedeu a janela",
+    "impacto": "menor",
+    "servicos": ["backup"],
+    "inicioDiasAtras": 23,
+    "inicioHora": "03:30",
+    "atualizacoes": [
+      { "etapa": "investigando", "minutosAposInicio": 0, "mensagem": "O job de backup noturno ainda está em execução após o fim da janela planejada. Investigando o desempenho do repositório." },
+      { "etapa": "identificado", "minutosAposInicio": 40, "mensagem": "A taxa de alteração dos dados foi maior que o normal após uma migração. O repositório está com alta latência de escrita." },
+      { "etapa": "resolvido", "minutosAposInicio": 95, "mensagem": "O backup terminou com sucesso e a cópia imutável foi gerada. Ajustamos a janela e o agendamento dos jobs." }
+    ]
+  }
+]
